@@ -1,0 +1,13 @@
+# Generated GitHub Pages static bundle (root index.json and stats.json stay tracked)
+dist/
+
+# Dependencies (this repository is zero-dependency, ignored as a safeguard)
+node_modules/
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Local environment files
+.env*

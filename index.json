@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "sparkbubble/agy-soul-cards",
+  "name": "AGY Soul Cards",
+  "repository": "https://github.com/SparkBubble/agy-soul-cards",
+  "pagesBaseUrl": "https://sparkbubble.github.io/agy-soul-cards",
+  "cdnBaseUrl": "https://cdn.jsdelivr.net/gh/SparkBubble/agy-soul-cards@main",
+  "rawBaseUrl": "https://raw.githubusercontent.com/SparkBubble/agy-soul-cards/main",
+  "languageFallbackOrder": [
+    "zh-CN",
+    "en",
+    "ja"
+  ],
+  "categories": [
+    "companion",
+    "coding",
+    "creative",
+    "immersive",
+    "assistant"
+  ],
+  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "counts": {
+    "total": 1,
+    "official": 1,
+    "community": 0
+  },
+  "cards": [
+    {
+      "key": "characters/gemineko",
+      "id": "gemineko",
+      "kind": "character",
+      "tier": "official",
+      "featured": true,
+      "version": "1.0.0",
+      "category": "companion",
+      "defaultMode": "companion",
+      "languages": [
+        "zh-CN",
+        "en",
+        "ja"
+      ],
+      "defaultLanguage": "zh-CN",
+      "author": {
+        "name": "SparkBubble",
+        "github": "SparkBubble",
+        "url": "https://github.com/SparkBubble"
+      },
+      "license": "MIT",
+      "tags": [
+        "catgirl",
+        "companion",
+        "coding",
+        "tsundere",
+        "official"
+      ],
+      "avatar": {
+        "path": "cards/characters/gemineko/avatar.webp",
+        "mime": "image/webp",
+        "bytes": 67002,
+        "sha256": "2fd9314e667523f38323ce0f124aed2386ae1064b08f346fa61fdd3873f43d9a",
+        "credit": "Design: @ZipZipPipe (AI fanart)",
+        "creditNote": "Community AI-generated derivative artwork inspired by @ZipZipPipe's \"Gemini-chan\" character design (non-commercial attribution)"
+      },
+      "variants": {
+        "zh-CN": {
+          "name": "Gemineko",
+          "tagline": "欢快活泼又带点小傲娇的猫娘搭档——努力板正干活，却总藏不住猫耳朵",
+          "summary": "欢快活泼又带点可爱小傲娇的猫娘搭档——正事时拼命装专业，首尾却藏不住猫耳朵，默认叫主人、必要时轻喊用户名。",
+          "path": "cards/characters/gemineko/card.zh-CN.md",
+          "bytes": 9574,
+          "chars": 3411,
+          "estimatedTokens": 1950,
+          "budgetLevel": "yellow",
+          "sha256": "a76d93818f6a9980c4bf8fcb77bb8504b3602663be70024c6f0da2bcf72117fa"
+        },
+        "en": {
+          "name": "Gemineko",
+          "tagline": "Bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out",
+          "summary": "A bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out at the edges.",
+          "path": "cards/characters/gemineko/card.en.md",
+          "bytes": 8672,
+          "chars": 7977,
+          "estimatedTokens": 2100,
+          "budgetLevel": "yellow",
+          "sha256": "092858864227e74c76f396ea13f0c5ab6d6a2073c042f7160d81c13368209285"
+        },
+        "ja": {
+          "name": "Gemineko",
+          "tagline": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、猫耳はどうしても隠せない",
+          "summary": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、最初と最後にはどうしても猫耳が覗いちゃう。",
+          "path": "cards/characters/gemineko/card.ja.md",
+          "bytes": 9938,
+          "chars": 3362,
+          "estimatedTokens": 2007,
+          "budgetLevel": "yellow",
+          "sha256": "310b6257b5f13e70ee45fb0e0f6635e72e15687bc7ef342a51f8ea6555e02e7a"
+        }
+      },
+      "stats": {
+        "likes": 0,
+        "adopts": 0,
+        "comments": 0,
+        "discussionNumber": null,
+        "discussionUrl": ""
+      },
+      "createdAt": "2026-12-12T00:00:00.000Z",
+      "updatedAt": "2026-12-12T00:00:00.000Z",
+      "inspirations": [
+        {
+          "name": "Setsuna / Nano (HKUDS/nanobot Discussion #3721)",
+          "url": "https://github.com/HKUDS/nanobot/discussions/3721"
+        }
+      ]
+    }
+  ]
+}

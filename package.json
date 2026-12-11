@@ -1,0 +1,18 @@
+{
+  "name": "agy-soul-cards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official and community persona card catalog for agy-soul (Soul Studio)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-index.mjs",
+    "build:check": "node scripts/build-index.mjs --check",
+    "sync-stats": "node scripts/sync-discussions-stats.mjs",
+    "test": "node --test"
+  }
+}

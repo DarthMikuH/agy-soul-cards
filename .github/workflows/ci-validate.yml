@@ -1,0 +1,36 @@
+name: CI Validate Catalog
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate, Test & Verify Index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate cards and metadata
+        run: node scripts/validate.mjs
+
+      - name: Run unit tests
+        run: node --test
+
+      - name: Check catalog index is up to date
+        run: node scripts/build-index.mjs --check

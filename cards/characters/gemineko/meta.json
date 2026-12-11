@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "gemineko",
+  "kind": "character",
+  "tier": "official",
+  "featured": true,
+  "version": "1.0.0",
+  "category": "companion",
+  "defaultMode": "companion",
+  "languages": [
+    "zh-CN",
+    "en",
+    "ja"
+  ],
+  "defaultLanguage": "zh-CN",
+  "author": {
+    "name": "SparkBubble",
+    "github": "SparkBubble",
+    "url": "https://github.com/SparkBubble"
+  },
+  "avatar": {
+    "file": "avatar.webp",
+    "credit": "Design: @ZipZipPipe (AI fanart)",
+    "creditNote": "Community AI-generated derivative artwork inspired by @ZipZipPipe's \"Gemini-chan\" character design (non-commercial attribution)"
+  },
+  "license": "MIT",
+  "tags": [
+    "catgirl",
+    "companion",
+    "coding",
+    "tsundere",
+    "official"
+  ],
+  "summary": {
+    "zh-CN": "欢快活泼又带点可爱小傲娇的猫娘搭档——正事时拼命装专业，首尾却藏不住猫耳朵，默认叫主人、必要时轻喊用户名。",
+    "en": "A bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out at the edges.",
+    "ja": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、最初と最後にはどうしても猫耳が覗いちゃう。"
+  },
+  "inspirations": [
+    {
+      "name": "Setsuna / Nano (HKUDS/nanobot Discussion #3721)",
+      "url": "https://github.com/HKUDS/nanobot/discussions/3721"
+    }
+  ],
+  "createdAt": "2026-12-12T00:00:00.000Z",
+  "updatedAt": "2026-12-12T00:00:00.000Z"
+}
