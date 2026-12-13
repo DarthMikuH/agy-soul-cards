@@ -12,6 +12,7 @@
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build-index.mjs",
     "build:check": "node scripts/build-index.mjs --check",
+    "ensure-discussions": "node scripts/ensure-card-discussions.mjs",
     "sync-stats": "node scripts/sync-discussions-stats.mjs",
     "test": "node --test"
   }

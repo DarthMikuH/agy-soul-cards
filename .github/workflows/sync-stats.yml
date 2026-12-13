@@ -1,13 +1,19 @@
 name: Sync GitHub Discussions Stats
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'cards/**'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  discussions: read
+  discussions: write
+  actions: write
 
 concurrency:
   group: sync-stats
@@ -15,7 +21,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Aggregate Discussions Stats
+    name: Ensure Card Discussions & Sync Stats
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -26,6 +32,13 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Ensure per-card GitHub Discussions exist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          DISCUSSION_CATEGORY_SLUG: ${{ vars.DISCUSSION_CATEGORY_SLUG }}
+        run: node scripts/ensure-card-discussions.mjs
+
       - name: Sync Discussions likes and comments
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -33,8 +46,10 @@ jobs:
         run: node scripts/sync-discussions-stats.mjs
 
       - name: Commit and push updated stats if changed
+        id: commit
         run: |
           if git diff --quiet stats.json index.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No stats changes detected."
             exit 0
           fi
@@ -42,4 +57,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json index.json
           git commit -m "chore(stats): sync discussion stats [skip ci]"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger GitHub Pages deployment
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-pages.yml --repo "${{ github.repository }}" --ref main

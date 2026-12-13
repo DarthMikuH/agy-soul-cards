@@ -76,9 +76,10 @@ agy-soul-cards/
 │           ├── card.en.md       # 纯自由 Markdown 卡片（English）
 │           └── card.ja.md       # 纯自由 Markdown 卡片（日本語）
 ├── scripts/
-│   ├── validate.mjs             # 结构、Frontmatter、头像与安全规则校验器
-│   ├── build-index.mjs          # 生成根目录 index.json 与 Pages 静态产物 dist/
-│   └── sync-discussions-stats.mjs # 聚合 GitHub Discussions 点赞与评论统计
+│   ├── validate.mjs                # 结构、Frontmatter、头像与安全规则校验器
+│   ├── build-index.mjs             # 生成根目录 index.json 与 Pages 静态产物 dist/
+│   ├── ensure-card-discussions.mjs # 为每张有效卡片自动创建对应的 GitHub Discussion
+│   └── sync-discussions-stats.mjs  # 聚合 GitHub Discussions 点赞与评论统计
 ├── test/                        # Node 原生单元测试（node --test）
 ├── stats.json                   # 追踪的零服务器互动数据快照
 ├── index.json                   # 追踪的目录总索引（供 jsDelivr 与 Raw 读取）
@@ -102,9 +103,9 @@ agy-soul-cards/
 
 人格集市无需任何后端服务器或数据库，即可实现社区点赞、讨论与热度排序：
 
-1. 每张目录卡片对应一条标题格式为 `[Card] characters/<id>` 的 **GitHub Discussion**。
-2. 定时工作流（[`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml)，每 6 小时运行一次，支持手动触发）自动执行 `node scripts/sync-discussions-stats.mjs`。
-3. 脚本聚合各条 Discussion 的点赞/表情回应数（`likes`）与评论数（`comments`），更新仓库中的 `stats.json` 并重新构建 `index.json`。
+1. 每张目录卡片会自动拥有一条标题为 `[Card] characters/<id> — <展示名>` 的专属 **GitHub Discussion**（由 `scripts/ensure-card-discussions.mjs` 自动创建并保证幂等不重复）。
+2. GitHub Actions 工作流（[`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml)）会在 `main` 分支合并新卡片（`cards/**` 变更）、每 6 小时定时任务以及手动触发时运行：先补建缺失的卡片 Discussion，再执行 `node scripts/sync-discussions-stats.mjs` 更新 `stats.json` 与 `index.json`，有变更时自动触发 GitHub Pages 重新部署。
+3. 统计脚本聚合各条 Discussion 的点赞/表情回应数（`likes`）与评论数（`comments`），更新仓库中的 `stats.json` 并重新构建 `index.json`。
 4. `stats.json` 与 `index.json` 中预留了 `adopts` 字段，供未来可选的边缘统计扩展使用。
 
 ---
@@ -126,7 +127,10 @@ node scripts/build-index.mjs --check
 # 4. 运行单元测试
 node --test
 
-# 5. （维护者 / Actions）同步 GitHub Discussions 统计至 stats.json 与 index.json
+# 5. （维护者 / Actions）确保所有卡片均已创建 GitHub Discussion（支持 --dry-run）
+GITHUB_TOKEN=<token> node scripts/ensure-card-discussions.mjs
+
+# 6. （维护者 / Actions）同步 GitHub Discussions 统计至 stats.json 与 index.json
 GITHUB_TOKEN=<token> node scripts/sync-discussions-stats.mjs
 ```
 

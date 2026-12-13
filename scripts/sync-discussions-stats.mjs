@@ -131,6 +131,33 @@ export function countPositiveReactions(discussion) {
 }
 
 /**
+ * Compile normalized card keys and key-boundary matchers for GitHub Discussion titles.
+ * Longer keys are ordered first so `characters/catgirl` takes precedence over `characters/cat`.
+ *
+ * @param {Iterable<string>} cardKeys
+ * @returns {{
+ *   sortedKeys: string[],
+ *   cardKeySet: Set<string>,
+ *   compiledMatchers: Array<{ key: string, regex: RegExp }>
+ * }}
+ */
+export function compileDiscussionTitleMatchers(cardKeys) {
+  const sortedKeys = [...new Set(Array.from(cardKeys || []).filter((k) => typeof k === 'string' && k.length > 0))]
+    .sort(compareCodePoints);
+  const cardKeySet = new Set(sortedKeys);
+
+  // Match longer keys first so `characters/catgirl` takes precedence over `characters/cat`.
+  const compiledMatchers = [...sortedKeys]
+    .sort((a, b) => b.length - a.length || compareCodePoints(a, b))
+    .map((key) => ({
+      key,
+      regex: new RegExp(`(?:^|[^a-z0-9_/-])${escapeRegExp(key)}(?=$|[^a-z0-9_/-])`, 'i'),
+    }));
+
+  return { sortedKeys, cardKeySet, compiledMatchers };
+}
+
+/**
  * Match a discussion title against known catalog card keys.
  * Priority 1: title starts with `[Card] <key>`
  * Priority 2: title contains `<key>` on safe key boundaries
@@ -140,7 +167,7 @@ export function countPositiveReactions(discussion) {
  * @param {Array<{ key: string, regex: RegExp }>} compiledMatchers
  * @returns {{ key: string, priority: 1 | 2 } | null}
  */
-function matchDiscussionTitle(title, cardKeySet, compiledMatchers) {
+export function matchDiscussionTitle(title, cardKeySet, compiledMatchers) {
   if (typeof title !== 'string' || !title.trim()) return null;
   const trimmed = title.trim();
 
@@ -172,17 +199,7 @@ function matchDiscussionTitle(title, cardKeySet, compiledMatchers) {
  * @returns {{ schemaVersion: 1, updatedAt: string, entries: Record<string, { likes: number, adopts: number, comments: number, discussionNumber: number | null, discussionUrl: string }> }}
  */
 export function mergeDiscussionStats(existingStats, cardKeys, discussions, opts = {}) {
-  const sortedKeys = [...new Set(Array.from(cardKeys || []).filter((k) => typeof k === 'string' && k.length > 0))]
-    .sort(compareCodePoints);
-  const cardKeySet = new Set(sortedKeys);
-
-  // Match longer keys first so `characters/catgirl` takes precedence over `characters/cat`.
-  const compiledMatchers = [...sortedKeys]
-    .sort((a, b) => b.length - a.length || compareCodePoints(a, b))
-    .map((key) => ({
-      key,
-      regex: new RegExp(`(?:^|[^a-z0-9_/-])${escapeRegExp(key)}(?=$|[^a-z0-9_/-])`, 'i'),
-    }));
+  const { sortedKeys, cardKeySet, compiledMatchers } = compileDiscussionTitleMatchers(cardKeys);
 
   // Deduplicate discussions by positive discussion number or id.
   const uniqueDiscussions = [];

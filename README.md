@@ -76,9 +76,10 @@ agy-soul-cards/
 │           ├── card.en.md       # Pure free-form Markdown card (English)
 │           └── card.ja.md       # Pure free-form Markdown card (Japanese)
 ├── scripts/
-│   ├── validate.mjs             # Schema, frontmatter, avatar & safety validator
-│   ├── build-index.mjs          # Generates root index.json and GitHub Pages dist/
-│   └── sync-discussions-stats.mjs # Syncs GitHub Discussions likes/comments
+│   ├── validate.mjs                # Schema, frontmatter, avatar & safety validator
+│   ├── build-index.mjs             # Generates root index.json and GitHub Pages dist/
+│   ├── ensure-card-discussions.mjs # Auto-creates missing per-card GitHub Discussions
+│   └── sync-discussions-stats.mjs  # Syncs GitHub Discussions likes/comments
 ├── test/                        # Node built-in unit tests (node --test)
 ├── stats.json                   # Tracked zero-server engagement snapshot
 ├── index.json                   # Tracked catalog index for jsDelivr & GitHub Raw
@@ -102,9 +103,9 @@ Each language file uses JSON-quoted YAML frontmatter (`schemaVersion`, `id`, `ki
 
 Soul Market supports community upvotes, discussion threads, and popularity sorting **without running any backend server or database**:
 
-1. Each catalog card maps to a GitHub Discussion titled `[Card] characters/<id>`.
-2. A scheduled GitHub Actions workflow ([`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml), every 6 hours + manual trigger) runs `node scripts/sync-discussions-stats.mjs`.
-3. The script aggregates Discussion upvotes/reactions (`likes`) and `comments` into tracked `stats.json` and rebuilds `index.json`.
+1. Each catalog card automatically gets a dedicated GitHub Discussion titled `[Card] characters/<id> — <Display Name>` (created by `scripts/ensure-card-discussions.mjs`).
+2. The GitHub Actions workflow ([`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml)) runs automatically whenever `cards/**` changes on `main`, every 6 hours, or on manual dispatch: it creates any missing card Discussions, runs `node scripts/sync-discussions-stats.mjs`, commits updated `stats.json` & `index.json`, and triggers a GitHub Pages deployment when stats change.
+3. The sync script aggregates Discussion upvotes/reactions (`likes`) and `comments` into tracked `stats.json` and rebuilds `index.json`.
 4. The `adopts` counter in `stats.json` / `index.json` is reserved for optional future edge analytics.
 
 ---
@@ -126,7 +127,10 @@ node scripts/build-index.mjs --check
 # 4. Run unit tests
 node --test
 
-# 5. (Maintainers / Actions) Sync GitHub Discussions stats into stats.json & index.json
+# 5. (Maintainers / Actions) Ensure per-card GitHub Discussions exist (supports --dry-run)
+GITHUB_TOKEN=<token> node scripts/ensure-card-discussions.mjs
+
+# 6. (Maintainers / Actions) Sync GitHub Discussions stats into stats.json & index.json
 GITHUB_TOKEN=<token> node scripts/sync-discussions-stats.mjs
 ```
 
