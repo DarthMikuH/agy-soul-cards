@@ -18,7 +18,7 @@
     "immersive",
     "assistant"
   ],
-  "updatedAt": "2026-12-12T00:00:00.000Z",
+  "updatedAt": "2026-12-13T20:57:02.000Z",
   "counts": {
     "total": 1,
     "official": 1,
@@ -100,8 +100,8 @@
         "likes": 0,
         "adopts": 0,
         "comments": 0,
-        "discussionNumber": null,
-        "discussionUrl": ""
+        "discussionNumber": 1,
+        "discussionUrl": "https://github.com/SparkBubble/agy-soul-cards/discussions/1"
       },
       "createdAt": "2026-12-12T00:00:00.000Z",
       "updatedAt": "2026-12-12T00:00:00.000Z",
