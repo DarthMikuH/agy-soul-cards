@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T20:57:02.000Z",
+  "updatedAt": "2026-12-14T12:16:06.000Z",
   "entries": {
     "characters/gemineko": {
       "likes": 0,
@@ -8,6 +8,13 @@
       "comments": 0,
       "discussionNumber": 1,
       "discussionUrl": "https://github.com/SparkBubble/agy-soul-cards/discussions/1"
+    },
+    "characters/helium-kimi": {
+      "likes": 0,
+      "adopts": 0,
+      "comments": 0,
+      "discussionNumber": 3,
+      "discussionUrl": "https://github.com/SparkBubble/agy-soul-cards/discussions/3"
     }
   }
 }
