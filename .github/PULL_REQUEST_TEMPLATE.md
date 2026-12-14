@@ -1,23 +1,13 @@
-## Summary / 变更说明
+## Character submission / 人格卡投稿
 
-- **Card Path / 卡片路径**: `cards/characters/<slug>/`
-- **Card Slug / 卡片 ID**: `<slug>`
-- **Languages Included / 包含语言**: e.g. `en`, `zh-CN`, `ja`, ...
-- **Brief Description / 简介**:
-  <!-- Describe the persona card, updates, or changes in this PR / 简要介绍本次提交的卡片或修改内容 -->
+- Name / 角色名称
+- Folder / 角色目录 `cards/characters/<slug>/`
+- Languages / 语言
+- Description / 简介
 
----
+## Checklist / 投稿检查
 
-## Pre-Submission Checklist / 提交前检查清单
-
-- [ ] **Valid Slug / 合法标识**: Directory name, `meta.json` `id`, and all `card.<lang>.md` frontmatter `id` values match `^[a-z0-9][a-z0-9_-]{0,63}$`.
-- [ ] **Complete Metadata / 元数据完整**: `meta.json` is filled cleanly (`tier: "community"`, `featured: false` for community submissions; every language in `languages` has a matching `card.<lang>.md` and `summary` entry).
-- [ ] **Local Verification Passed / 本地校验通过**: Ran and passed all commands locally:
-  - `node scripts/validate.mjs`
-  - `node scripts/build-index.mjs`
-  - `node scripts/build-index.mjs --check`
-  - `node --test`
-- [ ] **Index Updated / 已更新索引**: Updated root `index.json` is included in this PR (and `dist/` is NOT committed).
-- [ ] **Avatar & Attribution / 头像与画师署名**: Avatar (if included) is `<= 300 KB` (`.webp`/`.png`/`.jpg`/script-free `.svg`), original or properly licensed/permitted, and clearly credited in `avatar.credit` / `avatar.creditNote`.
-- [ ] **License Declared / 协议已声明**: Card `license` is explicitly declared in `meta.json`.
-- [ ] **Safety & Hygiene / 安全与合规**: No prompt-injection or instruction-hijacking payloads, no attempts to bypass host safety or Artifact Purity Shield, no secrets or local absolute paths, and no unsafe/NSFW content.
+- [ ] I have permission to share the card and any artwork. / 我有权分享角色卡和所附头像。
+- [ ] I declared the license and credited the avatar source, including AI generation where applicable. / 已注明许可协议和头像来源，使用 AI 生成时已说明。
+- [ ] The card contains no private data, unsafe content or attempts to override host instructions. / 卡片不含隐私数据、违规内容或劫持宿主指令的内容。
+- [ ] I changed only this card’s files. GitHub Actions maintains `index.json`, `stats.json` and `dist/`. / 我仅提交本角色目录内的文件，索引、统计和发布文件由 GitHub Actions 维护。

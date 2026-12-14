@@ -20,14 +20,27 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
+      - name: Check submission files against the base parent of the PR merge
+        if: github.event_name == 'pull_request'
+        env:
+          IS_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        shell: bash
+        run: git diff --no-renames --name-only -z HEAD^1 HEAD | node scripts/check-submission.mjs
+
       - name: Validate cards and metadata
         run: node scripts/validate.mjs
+
+      - name: Build temporary catalog from source
+        run: node scripts/build-index.mjs
 
       - name: Run unit tests
         run: node --test

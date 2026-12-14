@@ -1,11 +1,9 @@
-name: Sync GitHub Discussions Stats
+name: Sync Catalog and Discussion Stats
 
 on:
   push:
     branches:
       - main
-    paths:
-      - 'cards/**'
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
@@ -22,47 +20,52 @@ concurrency:
 jobs:
   sync:
     name: Ensure Card Discussions & Sync Stats
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Ensure per-card GitHub Discussions exist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          DISCUSSION_CATEGORY_SLUG: ${{ vars.DISCUSSION_CATEGORY_SLUG }}
-        run: node scripts/ensure-card-discussions.mjs
-
-      - name: Sync Discussions likes and comments
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: node scripts/sync-discussions-stats.mjs
-
-      - name: Commit and push updated stats if changed
+      - name: Build and publish catalog data
         id: commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCUSSION_CATEGORY_SLUG: ${{ vars.DISCUSSION_CATEGORY_SLUG }}
         run: |
-          if git diff --quiet stats.json index.json; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No stats changes detected."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.json index.json
-          git commit -m "chore(stats): sync discussion stats [skip ci]"
-          git pull --rebase origin main
-          git push origin HEAD:main
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            node scripts/validate.mjs
+            if ! node scripts/ensure-card-discussions.mjs || ! node scripts/sync-discussions-stats.mjs; then
+              echo "::warning::Discussion sync failed. Publishing with previous stats."
+              git restore stats.json
+            fi
+            node scripts/build-index.mjs
+            node scripts/build-index.mjs --check
+            if git diff --quiet stats.json index.json; then
+              exit 0
+            fi
+            git add stats.json index.json
+            git commit -m "chore(catalog): sync marketplace index and discussion stats [skip ci]"
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # Rebuild from the latest sources instead of rebasing generated data.
+            git fetch origin main
+            git switch --detach FETCH_HEAD
+          done
+          exit 1
 
       - name: Trigger GitHub Pages deployment
-        if: steps.commit.outputs.changed == 'true'
+        if: github.event_name != 'schedule' || steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run deploy-pages.yml --repo "${{ github.repository }}" --ref main

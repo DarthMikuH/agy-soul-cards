@@ -104,7 +104,7 @@ agy-soul-cards/
 人格集市无需任何后端服务器或数据库，即可实现社区点赞、讨论与热度排序：
 
 1. 每张目录卡片会自动拥有一条标题为 `[Card] characters/<id> — <展示名>` 的专属 **GitHub Discussion**（由 `scripts/ensure-card-discussions.mjs` 自动创建并保证幂等不重复）。
-2. GitHub Actions 工作流（[`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml)）会在 `main` 分支合并新卡片（`cards/**` 变更）、每 6 小时定时任务以及手动触发时运行：先补建缺失的卡片 Discussion，再执行 `node scripts/sync-discussions-stats.mjs` 更新 `stats.json` 与 `index.json`，有变更时自动触发 GitHub Pages 重新部署。
+2. [集市同步工作流](./.github/workflows/sync-stats.yml) 在更新 main 时、每六小时或手动触发时运行。它补建讨论帖、同步统计并生成索引。讨论区暂时不可用时会沿用已有统计。索引或统计有变化时由机器人提交，推送至 main 或生成数据变化后发布 Pages。
 3. 统计脚本聚合各条 Discussion 的点赞/表情回应数（`likes`）与评论数（`comments`），更新仓库中的 `stats.json` 并重新构建 `index.json`。
 4. `stats.json` 与 `index.json` 中预留了 `adopts` 字段，供未来可选的边缘统计扩展使用。
 
@@ -143,11 +143,8 @@ GITHUB_TOKEN=<token> node scripts/sync-discussions-stats.mjs
 1. **Fork 并新建分支**。
 2. **创建卡片目录**：`cards/characters/<slug>/`（小写 slug，需符合 `^[a-z0-9][a-z0-9_-]{0,63}$`）。
 3. **编写 `meta.json`**（设置 `tier: "community"`、`featured: false`，写明开源协议与头像署名）以及至少一份任意 BCP-47 语言的 **`card.<lang>.md`**。
-4. **运行本地校验与构建**：
-   ```bash
-   node scripts/validate.mjs && node scripts/build-index.mjs && node --test
-   ```
-5. **提交**卡片文件与更新后的根目录 `index.json`，并**发起 Pull Request**。
+4. 使用插件已有的 Node.js 22.5+ 环境运行 `node scripts/validate.mjs`。
+5. 只提交本角色目录中的元数据、正文和可选头像，发起 PR。GitHub Actions 会自动测试并在合并后更新索引和发布集市。
 
 详细规范、完整字段模板与头像安全说明请阅读双语指南 [**`CONTRIBUTING.md`**](./CONTRIBUTING.md)；如果想推荐或申请新卡片，也可以通过 [卡片申请 Issue 模板](./.github/ISSUE_TEMPLATE/request-card.md) 告诉我们。
 

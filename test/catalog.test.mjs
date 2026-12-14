@@ -657,3 +657,30 @@ describe('mergeDiscussionStats & deterministic sorting', () => {
     });
   });
 });
+
+describe('source-only submissions', () => {
+  it('publishes new cards from an unchanged tracked index', () => {
+    withTempRepo(root => {
+      writeCardBundle(root, { slug: 'first', metaOverrides: { languages: ['en'] } });
+      const before = buildCatalogIndex(root);
+      writeCardBundle(root, { slug: 'second', metaOverrides: { languages: ['en'] } });
+      assert.equal(fs.readFileSync(path.join(root, 'index.json'), 'utf8'), before.json);
+      const after = buildCatalogIndex(root);
+      assert.equal(after.index.counts.total, 2);
+      assert.equal(fs.readFileSync(path.join(root, 'dist', 'index.json'), 'utf8'), after.json);
+      assert.equal(buildCatalogIndex(root, { check: true }).matches, true);
+    });
+  });
+
+  it('keeps generated files and unrelated changes out of submissions', async () => {
+    const { checkSubmission } = await import('../scripts/check-submission.mjs');
+    const card = 'cards/characters/example/card.en.md';
+    const meta = () => ({ tier: 'community', featured: false, languages: ['en'] });
+    checkSubmission([card], true, meta);
+    checkSubmission(['README.md'], true, meta);
+    for (const file of ['index.json', 'stats.json', 'dist/index.json', 'cards/characters/other/meta.json', 'README.md']) {
+      assert.throws(() => checkSubmission([card, file], true, meta));
+    }
+    assert.throws(() => checkSubmission([card], true, () => ({ ...meta(), featured: true })));
+  });
+});
