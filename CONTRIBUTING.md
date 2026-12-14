@@ -125,25 +125,15 @@ All submissions must comply with these safety boundaries:
 - **Keep it welcoming & safe**: No illegal, hateful, harassing, or sexually explicit (NSFW) content.
 - **Respect licensing & credit**: Declare an accurate `license` and `avatar.credit` in `meta.json`.
 
-### 7. Verify Locally Before Opening a PR
+### 7. Check and submit your card
 
-Requires **Node.js `>= 22.5`** (no `npm install` needed):
+Use the same Node.js 22.5+ environment as Soul Studio. From the repository root, run the following check.
 
 ```bash
-# 1. Validate card schema, frontmatter, avatar size/safety, and content checks
 node scripts/validate.mjs
-
-# 2. Rebuild root index.json and dist/
-node scripts/build-index.mjs
-
-# 3. Verify index.json matches the deterministic build output
-node scripts/build-index.mjs --check
-
-# 4. Run unit tests
-node --test
 ```
 
-Commit your new/updated `cards/...` files along with the updated root `index.json` (do **not** commit `dist/`), then open a Pull Request and complete the PR checklist.
+Commit only `meta.json`, the `card.<lang>.md` files and optional avatar in your card folder. Open a PR and complete the checklist. Leave `index.json`, `stats.json` and `dist/` to GitHub Actions. CI builds a temporary catalog and runs the tests. After merge, Actions updates the tracked index and publishes the catalog.
 
 ---
 
@@ -268,22 +258,12 @@ updatedAt: "2026-12-12T00:00:00.000Z"
 - **健康友善的内容边界**：禁止违法、仇恨、骚扰或露骨色情（NSFW）内容。
 - **尊重开源协议与画师版权**：在 `meta.json` 中真实声明 `license` 与 `avatar.credit`。
 
-### 7. 提交 PR 前的本地校验
+### 7. 校验并提交角色卡
 
-需要 **Node.js `>= 22.5`**（无需执行 `npm install`）：
+使用 Soul Studio 已有的 Node.js 22.5+ 环境，在仓库根目录校验角色卡。
 
 ```bash
-# 1. 校验卡片结构、Frontmatter、头像大小/安全与内容规则
 node scripts/validate.mjs
-
-# 2. 重新生成根目录 index.json 与 dist/
-node scripts/build-index.mjs
-
-# 3. 确认 index.json 与构建结果完全一致
-node scripts/build-index.mjs --check
-
-# 4. 运行单元测试
-node --test
 ```
 
-请将新增或修改的 `cards/...` 文件以及更新后的根目录 `index.json` 一并提交（不要提交 `dist/`），然后发起 Pull Request 并勾选 PR 模板中的核对项。
+只提交自己角色目录中的 `meta.json`、各语言的 `card.<lang>.md` 和可选头像，然后发起 PR 并填写检查清单。请将 `index.json`、`stats.json` 和 `dist/` 留给 GitHub Actions 维护。CI 会临时构建目录并运行测试，合并后 Actions 会更新仓库索引并发布集市。

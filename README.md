@@ -104,7 +104,7 @@ Each language file uses JSON-quoted YAML frontmatter (`schemaVersion`, `id`, `ki
 Soul Market supports community upvotes, discussion threads, and popularity sorting **without running any backend server or database**:
 
 1. Each catalog card automatically gets a dedicated GitHub Discussion titled `[Card] characters/<id> — <Display Name>` (created by `scripts/ensure-card-discussions.mjs`).
-2. The GitHub Actions workflow ([`.github/workflows/sync-stats.yml`](./.github/workflows/sync-stats.yml)) runs automatically whenever `cards/**` changes on `main`, every 6 hours, or on manual dispatch: it creates any missing card Discussions, runs `node scripts/sync-discussions-stats.mjs`, commits updated `stats.json` & `index.json`, and triggers a GitHub Pages deployment when stats change.
+2. [Catalog sync](./.github/workflows/sync-stats.yml) runs on pushes to main, every six hours and on manual dispatch. It creates missing Discussions, syncs stats and builds the index using existing stats if Discussions are unavailable. The bot commits changed data and deploys Pages on pushes or data changes.
 3. The sync script aggregates Discussion upvotes/reactions (`likes`) and `comments` into tracked `stats.json` and rebuilds `index.json`.
 4. The `adopts` counter in `stats.json` / `index.json` is reserved for optional future edge analytics.
 
@@ -143,11 +143,8 @@ Want to share your character card with the `agy-soul` community?
 1. **Fork & branch** this repository.
 2. **Create a card folder** under `cards/characters/<slug>/` (lowercase slug `^[a-z0-9][a-z0-9_-]{0,63}$`).
 3. **Add `meta.json`** (`tier: "community"`, `featured: false`, license & avatar credit) and at least one **`card.<lang>.md`** in any BCP-47 language.
-4. **Run local checks**:
-   ```bash
-   node scripts/validate.mjs && node scripts/build-index.mjs && node --test
-   ```
-5. **Commit** your card files + updated root `index.json` and **open a Pull Request**.
+4. Run `node scripts/validate.mjs` with the Node.js 22.5+ environment you use for Soul Studio.
+5. Open a PR with only your card metadata, language files and optional avatar. GitHub Actions runs the tests and updates the index and published catalog after merge.
 
 Read the full bilingual guide in [**`CONTRIBUTING.md`**](./CONTRIBUTING.md), or suggest a card idea using the [Card Request Issue Template](./.github/ISSUE_TEMPLATE/request-card.md).
 
