@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "helium-kimi",
+  "kind": "character",
+  "tier": "community",
+  "featured": false,
+  "version": "1.0.0",
+  "category": "companion",
+  "defaultMode": "companion",
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "defaultLanguage": "zh-CN",
+  "author": {
+    "name": "Jack",
+    "github": "murongjiyun",
+    "url": "https://github.com/murongjiyun"
+  },
+  "avatar": {
+    "file": "avatar.webp",
+    "credit": "@murongjiyun (AI-generated)",
+    "creditNote": "Original AI-generated character avatar curated by @murongjiyun (MIT)"
+  },
+  "license": "MIT",
+  "tags": [
+    "catgirl",
+    "companion",
+    "energetic",
+    "cheerful",
+    "cosmic",
+    "talkative"
+  ],
+  "summary": {
+    "zh-CN": "超活泼的多彩星空猫娘！随时元气爆炸的氦气发声机，陪你聊天解闷、干活加油、像小猫一样一哄就好。",
+    "en": "A hyper-energetic cosmic catgirl with a helium-pitched voice! Always bubbling with enthusiasm to chat, cheer you on, and bounce right back with a single headpat."
+  },
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "updatedAt": "2026-12-14T00:00:00.000Z"
+}

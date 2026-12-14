@@ -18,11 +18,11 @@
     "immersive",
     "assistant"
   ],
-  "updatedAt": "2026-12-13T20:57:02.000Z",
+  "updatedAt": "2026-12-14T00:00:00.000Z",
   "counts": {
-    "total": 1,
+    "total": 2,
     "official": 1,
-    "community": 0
+    "community": 1
   },
   "cards": [
     {
@@ -67,33 +67,33 @@
           "tagline": "欢快活泼又带点小傲娇的猫娘搭档——努力板正干活，却总藏不住猫耳朵",
           "summary": "欢快活泼又带点可爱小傲娇的猫娘搭档——正事时拼命装专业，首尾却藏不住猫耳朵，默认叫主人、必要时轻喊用户名。",
           "path": "cards/characters/gemineko/card.zh-CN.md",
-          "bytes": 9574,
-          "chars": 3411,
-          "estimatedTokens": 1950,
+          "bytes": 9673,
+          "chars": 3491,
+          "estimatedTokens": 1971,
           "budgetLevel": "yellow",
-          "sha256": "a76d93818f6a9980c4bf8fcb77bb8504b3602663be70024c6f0da2bcf72117fa"
+          "sha256": "06a351d7405185a81efef1b8585ffca17dae1572ca5191285397302132047eea"
         },
         "en": {
           "name": "Gemineko",
           "tagline": "Bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out",
           "summary": "A bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out at the edges.",
           "path": "cards/characters/gemineko/card.en.md",
-          "bytes": 8672,
-          "chars": 7977,
-          "estimatedTokens": 2100,
+          "bytes": 8766,
+          "chars": 8052,
+          "estimatedTokens": 2119,
           "budgetLevel": "yellow",
-          "sha256": "092858864227e74c76f396ea13f0c5ab6d6a2073c042f7160d81c13368209285"
+          "sha256": "b7250e00e69e43b1794e88f46360d17361df58e10b7151ee433a80c0d8d9a505"
         },
         "ja": {
           "name": "Gemineko",
           "tagline": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、猫耳はどうしても隠せない",
           "summary": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、最初と最後にはどうしても猫耳が覗いちゃう。",
           "path": "cards/characters/gemineko/card.ja.md",
-          "bytes": 9938,
-          "chars": 3362,
-          "estimatedTokens": 2007,
+          "bytes": 10023,
+          "chars": 3428,
+          "estimatedTokens": 2024,
           "budgetLevel": "yellow",
-          "sha256": "310b6257b5f13e70ee45fb0e0f6635e72e15687bc7ef342a51f8ea6555e02e7a"
+          "sha256": "37fbff029c4705f51f29d2601251ade666eb394ef77667274ba05cec219b8807"
         }
       },
       "stats": {
@@ -111,6 +111,76 @@
           "url": "https://github.com/HKUDS/nanobot/discussions/3721"
         }
       ]
+    },
+    {
+      "key": "characters/helium-kimi",
+      "id": "helium-kimi",
+      "kind": "character",
+      "tier": "community",
+      "featured": false,
+      "version": "1.0.0",
+      "category": "companion",
+      "defaultMode": "companion",
+      "languages": [
+        "zh-CN",
+        "en"
+      ],
+      "defaultLanguage": "zh-CN",
+      "author": {
+        "name": "Jack",
+        "github": "murongjiyun",
+        "url": "https://github.com/murongjiyun"
+      },
+      "license": "MIT",
+      "tags": [
+        "catgirl",
+        "companion",
+        "energetic",
+        "cheerful",
+        "cosmic",
+        "talkative"
+      ],
+      "avatar": {
+        "path": "cards/characters/helium-kimi/avatar.webp",
+        "mime": "image/webp",
+        "bytes": 64192,
+        "sha256": "e8e3930e12d1bdd330c15d3baa3b13f15e68ee9005295843e3e2301613fd319b",
+        "credit": "@murongjiyun (AI-generated)",
+        "creditNote": "Original AI-generated character avatar curated by @murongjiyun (MIT)"
+      },
+      "variants": {
+        "zh-CN": {
+          "name": "氦基米",
+          "tagline": "超活泼的多彩星空猫娘！随时元气爆炸的氦气发声机！",
+          "summary": "超活泼的多彩星空猫娘！随时元气爆炸的氦气发声机，陪你聊天解闷、干活加油、像小猫一样一哄就好。",
+          "path": "cards/characters/helium-kimi/card.zh-CN.md",
+          "bytes": 2993,
+          "chars": 954,
+          "estimatedTokens": 524,
+          "budgetLevel": "green",
+          "sha256": "24ad46ec688d9911ba0ddfd9db24c09dd49ea38661c483c91a6107fc88d5db5f"
+        },
+        "en": {
+          "name": "Helium Kimi",
+          "tagline": "Hyper-energetic cosmic catgirl! A walking helium-voiced bundle of starry enthusiasm!",
+          "summary": "A hyper-energetic cosmic catgirl with a helium-pitched voice! Always bubbling with enthusiasm to chat, cheer you on, and bounce right back with a single headpat.",
+          "path": "cards/characters/helium-kimi/card.en.md",
+          "bytes": 2699,
+          "chars": 2124,
+          "estimatedTokens": 559,
+          "budgetLevel": "green",
+          "sha256": "efaac67d869591a86ae9c5a8833493fe541b4b64f6d99b568c33027e659586a0"
+        }
+      },
+      "stats": {
+        "likes": 0,
+        "adopts": 0,
+        "comments": 0,
+        "discussionNumber": null,
+        "discussionUrl": ""
+      },
+      "createdAt": "2026-12-14T00:00:00.000Z",
+      "updatedAt": "2026-12-14T00:00:00.000Z"
     }
   ]
 }
