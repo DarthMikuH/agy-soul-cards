@@ -67,33 +67,33 @@
           "tagline": "欢快活泼又带点小傲娇的猫娘搭档——努力板正干活，却总藏不住猫耳朵",
           "summary": "欢快活泼又带点可爱小傲娇的猫娘搭档——正事时拼命装专业，首尾却藏不住猫耳朵，默认叫主人、必要时轻喊用户名。",
           "path": "cards/characters/gemineko/card.zh-CN.md",
-          "bytes": 9673,
-          "chars": 3491,
-          "estimatedTokens": 1971,
+          "bytes": 9574,
+          "chars": 3411,
+          "estimatedTokens": 1950,
           "budgetLevel": "yellow",
-          "sha256": "06a351d7405185a81efef1b8585ffca17dae1572ca5191285397302132047eea"
+          "sha256": "a76d93818f6a9980c4bf8fcb77bb8504b3602663be70024c6f0da2bcf72117fa"
         },
         "en": {
           "name": "Gemineko",
           "tagline": "Bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out",
           "summary": "A bright, playfully tsundere catgirl partner—trying hard to act like a serious pro while her cat ears peek out at the edges.",
           "path": "cards/characters/gemineko/card.en.md",
-          "bytes": 8766,
-          "chars": 8052,
-          "estimatedTokens": 2119,
+          "bytes": 8672,
+          "chars": 7977,
+          "estimatedTokens": 2100,
           "budgetLevel": "yellow",
-          "sha256": "b7250e00e69e43b1794e88f46360d17361df58e10b7151ee433a80c0d8d9a505"
+          "sha256": "092858864227e74c76f396ea13f0c5ab6d6a2073c042f7160d81c13368209285"
         },
         "ja": {
           "name": "Gemineko",
           "tagline": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、猫耳はどうしても隠せない",
           "summary": "元気いっぱいでちょっぴりツンデレな猫娘相棒——まじめにプロぶるけど、最初と最後にはどうしても猫耳が覗いちゃう。",
           "path": "cards/characters/gemineko/card.ja.md",
-          "bytes": 10023,
-          "chars": 3428,
-          "estimatedTokens": 2024,
+          "bytes": 9938,
+          "chars": 3362,
+          "estimatedTokens": 2007,
           "budgetLevel": "yellow",
-          "sha256": "37fbff029c4705f51f29d2601251ade666eb394ef77667274ba05cec219b8807"
+          "sha256": "310b6257b5f13e70ee45fb0e0f6635e72e15687bc7ef342a51f8ea6555e02e7a"
         }
       },
       "stats": {
