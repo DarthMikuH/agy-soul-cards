@@ -17,7 +17,10 @@
                    "url":  "https://github.com/DarthMikuH"
                },
     "avatar":  null,
-    "license":  "MIT",
+    "license":  "MIT（仅适用于投稿者有权授权的原创卡片文本，不含原作角色、世界观及第三方素材）",
+    "inspirations":  [
+        { "name": "《明日方舟》苇草（非官方同人卡）" }
+    ],
     "tags":  [
                  "arknights",
                  "reed",
