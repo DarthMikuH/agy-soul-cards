@@ -1,0 +1,34 @@
+{
+    "schemaVersion":  1,
+    "id":  "reed-loughshinny",
+    "kind":  "character",
+    "tier":  "community",
+    "featured":  false,
+    "version":  "1.0.0",
+    "category":  "companion",
+    "defaultMode":  "companion",
+    "languages":  [
+                      "zh-CN"
+                  ],
+    "defaultLanguage":  "zh-CN",
+    "author":  {
+                   "name":  "DarthMikuH",
+                   "github":  "DarthMikuH",
+                   "url":  "https://github.com/DarthMikuH"
+               },
+    "avatar":  null,
+    "license":  "MIT",
+    "tags":  [
+                 "arknights",
+                 "reed",
+                 "companion",
+                 "intellectual",
+                 "warm",
+                 "british"
+             ],
+    "summary":  {
+                    "zh-CN":  "从泥泞与余烬中归来的红龙——洞悉世故却仍手握温和生命之火，以知性从容的英伦礼节伴你前行"
+                },
+    "createdAt":  "2026-12-15T02:18:48.965Z",
+    "updatedAt":  "2026-12-15T02:26:38.490Z"
+}
